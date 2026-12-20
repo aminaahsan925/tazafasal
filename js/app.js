@@ -124,12 +124,14 @@
       var box = document.createElement('div'); box.className = 'receipt';
       var line = function (s) { var p = document.createElement('div'); p.textContent = s; box.appendChild(p); };
       var ref = document.createElement('b'); ref.textContent = r.ref; box.appendChild(ref);
+      var cropSel = f.crop.options[f.crop.selectedIndex], daySel = f.days.options[f.days.selectedIndex];
+      line(t('rDetails', { name: f.name.value.trim(), crop: cropSel ? cropSel.text : f.crop.value, crates: Math.round(num(f.crates.value)), days: daySel ? daySel.text : f.days.value }));
       if (r.status === 'booked') {
         line(t('rBooked', { room: r.room + (r.mandi ? (TF.lang() === 'en' ? ', ' : '، ') + r.mandi : '') }));
         if (r.rate != null) line(t('rRent', { rate: rs(r.rate), cost: rs(r.estimated_cost), days: r.days }));
         line(t('rCall'));
       } else {
-        line(t('rFull'));
+        line(t('rSaved'));
         line(t('rSoon'));
       }
       var wa = waUrl('Assalam o Alaikum. My TazaFasal booking number is ' + r.ref + '.');
