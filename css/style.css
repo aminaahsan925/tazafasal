@@ -319,3 +319,44 @@ body{background:#F2F4EE}
   .foot2-in{padding:44px 20px 0}
   .ur-hero{font-size:24px}
 }
+
+/* ═══════════ Language switch + Urdu / Punjabi (right-to-left) ═══════════ */
+.nav-right{justify-self:end;display:flex;align-items:center;gap:10px}
+.nav-right .pill-btn{justify-self:auto}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22)}
+.lang button{border:0;background:none;color:#fff;cursor:pointer;padding:6px 11px;border-radius:999px;font:500 12.5px var(--sans);line-height:1.2;transition:background .2s,color .2s}
+.lang button[lang="ur"],.lang button[lang="pnb"]{font:600 13px/1.2 'Noto Nastaliq Urdu',serif;padding:3px 10px 7px}
+.lang button:hover{background:rgba(255,255,255,.14)}
+.lang button.on{background:var(--lime);color:var(--forest)}
+@media (max-width:820px){
+  .nav{grid-template-columns:1fr auto auto;gap:6px}
+  .lang button{padding:6px 8px}
+  .lang button[lang="ur"],.lang button[lang="pnb"]{padding:3px 8px 7px}
+}
+
+/* Urdu and Punjabi use Nastaliq script, which needs taller lines and no italics */
+html.rtl body{font-family:'Noto Nastaliq Urdu',Inter,serif}
+html.rtl :is(h1,h2,h3,p,li,b,label,span,a,button,.btn,.out2,.msg,select,option,textarea,figcaption,strong){font-family:'Noto Nastaliq Urdu',Inter,serif;letter-spacing:0}
+html.rtl :is(input,.lang button[lang="en"],.foot2-word,.brand span,.n){font-family:var(--sans)}
+html.rtl em{font-family:inherit;font-style:normal;font-size:1em}
+html.rtl h1{font-size:clamp(32px,3.6vw,50px);line-height:1.75;font-weight:600}
+html.rtl .blk h2{font-size:clamp(24px,2.5vw,36px);line-height:1.8;font-weight:600}
+html.rtl h3{line-height:1.9}
+html.rtl :is(.lead,.muted,.pf-sub,.book2-sub,.glass-steps p,.prob p,.out2,.calc-note,.foot2-small,.ticks li){line-height:2.1}
+html.rtl .out2 strong{font-family:'Noto Nastaliq Urdu',serif;font-style:normal;font-size:32px;line-height:1.8}
+html.rtl .btn,html.rtl .pill-btn,html.rtl .pills a{padding-top:6px;padding-bottom:10px;line-height:1.7}
+html.rtl .tag{letter-spacing:0;text-transform:none}
+html.rtl .calc-label{letter-spacing:0}
+html.rtl .scroll{letter-spacing:0}
+html.rtl :is(.ur-line,.ur-small,.ur-big,.ur-hero){text-align:right}
+html.rtl .ur-small:empty{display:none}
+html.rtl .prob:hover{transform:translateX(-4px)}
+html.rtl .faces img{margin-left:0;margin-right:-9px}
+html.rtl .faces img:first-child{margin-right:0}
+html.rtl .calc2-right::before{right:auto;left:-160px}
+html.rtl .btn svg{transform:scaleX(-1)}
+html.rtl input[type="tel"],html.rtl input[type="number"]{direction:ltr;text-align:right}
+html.rtl .foot2-word{direction:ltr;text-align:left}
+.hp{left:0!important;top:0;clip-path:inset(50%);opacity:0;pointer-events:none}
+.hp,.hp input{width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden}
+html,body{overflow-x:clip}

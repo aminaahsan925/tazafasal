@@ -3,7 +3,8 @@
   var cfg = window.TAZAFASAL || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var num = function (v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; };
-  var rs = function (n) { return 'Rs ' + Math.round(n).toLocaleString('en-PK'); };
+  var TF = window.TF;
+  var t = TF.t, rs = TF.rs;
 
   function waUrl(text) {
     var n = String(cfg.whatsappNumber || '').replace(/\D/g, '');
@@ -38,19 +39,20 @@
     var f = calc.elements;
     var crates = num(f.crates.value), days = num(f.days.value), rate = num(f.rate.value);
     var now = num(f.now.value), later = num(f.later.value);
-    if (!(crates > 0) || !(days > 0) || !(rate >= 0) || isNaN(rate)) { out.textContent = 'Fill in crates, days and storage rent to see the cost.'; return; }
+    if (!calcTouched) return;
+    if (!(crates > 0) || !(days > 0) || !(rate >= 0) || isNaN(rate)) { out.textContent = t('calcNeed'); return; }
     var cost = crates * days * rate;
-    var html = 'Storage cost: <strong>' + rs(cost) + '</strong> for ' + crates + ' crates × ' + days + ' days.';
+    var html = t('calcCost', { cost: rs(cost), crates: crates, days: days });
     if (now >= 0 && later >= 0 && !isNaN(now) && !isNaN(later)) {
       var extra = (later - now) * crates, net = extra - cost;
-      html += '<br>Extra from the higher price: ' + rs(extra) + '.';
-      html += '<br>' + (net > 0
-        ? 'You keep <strong>' + rs(net) + ' more</strong> by waiting.'
-        : 'Waiting does not pay at these prices: you would be ' + rs(-net) + ' worse off. Sell now.');
+      html += '<br>' + t('calcExtra', { extra: rs(extra) });
+      html += '<br>' + (net > 0 ? t('calcGain', { net: rs(net) }) : t('calcLoss', { loss: rs(-net) }));
     }
     out.innerHTML = html;
   }
-  calc.addEventListener('input', runCalc);
+  var calcTouched = false;
+  calc.addEventListener('input', function () { calcTouched = true; out.removeAttribute('data-i18n'); runCalc(); });
+  document.addEventListener('tf:lang', function () { runCalc(); refreshMic(); });
   calc.addEventListener('submit', function (e) { e.preventDefault(); });
 
   // Booking form
@@ -59,16 +61,16 @@
     e.preventDefault();
     var f = form.elements;
     var missing = [];
-    if (!f.name.value.trim()) missing.push('name');
+    if (!f.name.value.trim()) missing.push(t('mName'));
     var phone = f.phone.value.replace(/[^\d+]/g, '');
-    if (phone.replace(/\D/g, '').length < 10) missing.push('phone number');
-    if (!f.crop.value) missing.push('crop');
-    if (!(num(f.crates.value) > 0)) missing.push('number of crates');
-    if (!f.days.value) missing.push('days');
-    if (!f.consent.checked) missing.push('agreement to be contacted');
+    if (phone.replace(/\D/g, '').length < 10) missing.push(t('mPhone'));
+    if (!f.crop.value) missing.push(t('mCrop'));
+    if (!(num(f.crates.value) > 0)) missing.push(t('mCrates'));
+    if (!f.days.value) missing.push(t('mDays'));
+    if (!f.consent.checked) missing.push(t('mConsent'));
     if (missing.length) {
       msg.className = 'msg err';
-      msg.textContent = 'Please add your ' + missing.join(', ') + '.';
+      msg.textContent = t('missing', { list: TF.list(missing) });
       return;
     }
     var text = [
@@ -85,15 +87,15 @@
     ].join('\n');
 
     // Bots fill the hidden "website" field; real people never see it.
-    if (f.website && f.website.value) { msg.className = 'msg ok'; msg.textContent = 'Thank you.'; form.reset(); return; }
+    if (f.website && f.website.value) { msg.className = 'msg ok'; msg.textContent = t('thanks'); form.reset(); return; }
 
     function fallback(reason) {
       var url = waUrl(text);
       msg.className = 'msg ' + (reason ? 'err' : 'ok');
-      msg.textContent = (reason ? reason + ' ' : '') + (url ? 'You can send your booking on WhatsApp instead:' : 'Copy this and send it to the TazaFasal team:');
+      msg.textContent = (reason ? reason + ' ' : '') + (url ? t('waInstead') : t('copyText'));
       if (url) {
         var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
-        a.className = 'btn lime'; a.style.marginTop = '10px'; a.textContent = 'Send on WhatsApp';
+        a.className = 'btn lime'; a.style.marginTop = '10px'; a.textContent = t('sendWa');
         msg.appendChild(document.createElement('br')); msg.appendChild(a);
       } else {
         var pre = document.createElement('pre'); pre.textContent = text; msg.appendChild(pre);
@@ -104,7 +106,7 @@
     if (!api || !api.configured()) { fallback(''); return; }
 
     var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = 'Booking…';
+    btn.disabled = true; btn.textContent = t('booking');
     msg.className = 'msg'; msg.textContent = '';
     api.rpc('create_booking', {
       p_name: f.name.value.trim(),
@@ -123,21 +125,21 @@
       var line = function (s) { var p = document.createElement('div'); p.textContent = s; box.appendChild(p); };
       var ref = document.createElement('b'); ref.textContent = r.ref; box.appendChild(ref);
       if (r.status === 'booked') {
-        line('Space booked at ' + r.room + (r.mandi ? ', ' + r.mandi : '') + '.');
-        if (r.rate != null) line('Rent: Rs ' + r.rate + ' per crate per day (about ' + rs(r.estimated_cost) + ' for ' + r.days + ' days).');
-        line('We will call you to confirm the drop-off time. Keep your booking number.');
+        line(t('rBooked', { room: r.room + (r.mandi ? (TF.lang() === 'en' ? ', ' : '، ') + r.mandi : '') }));
+        if (r.rate != null) line(t('rRent', { rate: rs(r.rate), cost: rs(r.estimated_cost), days: r.days }));
+        line(t('rCall'));
       } else {
-        line('All nearby cold rooms are full right now, so you are on the waiting list.');
-        line('We will call you as soon as space opens. Keep your booking number.');
+        line(t('rFull'));
+        line(t('rSoon'));
       }
       var wa = waUrl('Assalam o Alaikum. My TazaFasal booking number is ' + r.ref + '.');
-      if (wa) { var a = document.createElement('a'); a.href = wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Message us on WhatsApp'; box.appendChild(a); }
+      if (wa) { var a = document.createElement('a'); a.href = wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t('msgUs'); box.appendChild(a); }
       msg.appendChild(box);
       form.reset();
     }).catch(function (err) {
-      fallback(err && err.message ? err.message : 'Could not save your booking.');
+      fallback(err && err.message ? TF.tServer(err.message) : t('saveFail'));
     }).then(function () {
-      btn.disabled = false; btn.textContent = 'Book My Storage';
+      btn.disabled = false; btn.textContent = t('bookBtn');
     });
   });
 
@@ -146,13 +148,13 @@
   pf.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = pf.elements;
-    if (f.website && f.website.value) { pmsg.className = 'msg ok full'; pmsg.textContent = 'Thank you.'; pf.reset(); return; }
+    if (f.website && f.website.value) { pmsg.className = 'msg ok full'; pmsg.textContent = t('thanks'); pf.reset(); return; }
     var missing = [];
-    if (!f.store.value.trim()) missing.push('cold store name');
-    if (!f.owner.value.trim()) missing.push('your name');
-    if (f.phone.value.replace(/\D/g, '').length < 10) missing.push('phone number');
-    if (!f.location.value.trim()) missing.push('location');
-    if (missing.length) { pmsg.className = 'msg err full'; pmsg.textContent = 'Please add the ' + missing.join(', ') + '.'; return; }
+    if (!f.store.value.trim()) missing.push(t('mStore'));
+    if (!f.owner.value.trim()) missing.push(t('mName'));
+    if (f.phone.value.replace(/\D/g, '').length < 10) missing.push(t('mPhone'));
+    if (!f.location.value.trim()) missing.push(t('mLoc'));
+    if (missing.length) { pmsg.className = 'msg err full'; pmsg.textContent = t('missing', { list: TF.list(missing) }); return; }
     var text = 'Assalam o Alaikum. I own a cold store and have spare space to list with TazaFasal.\nCold store: ' + f.store.value.trim() +
       '\nName: ' + f.owner.value.trim() + '\nPhone: ' + f.phone.value.trim() + '\nLocation: ' + f.location.value.trim() +
       '\nFree space (crates): ' + (f.free.value || '-') + '\nRate per crate per day: ' + (f.rate.value || '-');
@@ -160,7 +162,7 @@
     function viaWhatsApp(reason) {
       var url = waUrl(text);
       pmsg.className = 'msg ' + (reason ? 'err' : 'ok') + ' full';
-      pmsg.textContent = (reason ? reason + ' ' : '') + (url ? 'Opening WhatsApp so you can send your details.' : 'Our contact number is coming soon. Please try again later.');
+      pmsg.textContent = (reason ? reason + ' ' : '') + (url ? t('leadWa') : t('leadSoon'));
       if (url) window.open(url, '_blank', 'noopener');
     }
     if (!api || !api.configured()) { viaWhatsApp(''); return; }
@@ -171,23 +173,29 @@
       p_free_crates: num(f.free.value) > 0 ? Math.round(num(f.free.value)) : null,
       p_rate: num(f.rate.value) >= 0 ? num(f.rate.value) : null
     }).then(function () {
-      pmsg.className = 'msg ok full'; pmsg.textContent = 'Thank you! We have your details and will call you within 2 days.'; pf.reset();
-    }).catch(function (err) { viaWhatsApp(err.message); })
+      pmsg.className = 'msg ok full'; pmsg.textContent = t('leadOk'); pf.reset();
+    }).catch(function (err) { viaWhatsApp(TF.tServer(err.message)); })
       .then(function () { btn.disabled = false; });
   });
 
   // Voice input (Chrome and Edge)
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var mic = $('#mic'), micLabel = $('#micLabel'), micHint = $('#micHint');
+  var micState = 'idle';
+  function refreshMic() {
+    micLabel.textContent = t(micState === 'live' ? 'listening' : 'micLabel');
+    var k = { idle: 'micHint', none: 'noVoice', done: 'gotIt', blocked: 'micBlocked', fail: 'micFail', live: 'micHint' }[micState];
+    micHint.textContent = t(k);
+  }
   if (!SR) {
-    micHint.textContent = 'Voice input works in Chrome or Edge. You can still type below.';
+    micState = 'none'; refreshMic();
     mic.disabled = true; mic.style.opacity = .5;
   } else {
     var rec = null, live = false;
     mic.addEventListener('click', function () {
       if (live) { rec.stop(); return; }
       rec = new SR();
-      rec.lang = 'ur-PK';
+      rec.lang = TF.lang() === 'en' ? 'en-PK' : 'ur-PK';
       rec.interimResults = true;
       rec.continuous = true;
       var base = form.elements.notes.value ? form.elements.notes.value + ' ' : '';
@@ -196,9 +204,10 @@
         for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' ';
         form.elements.notes.value = base + t.trim();
       };
-      rec.onstart = function () { live = true; mic.classList.add('live'); micLabel.textContent = 'Listening… tap to stop'; };
-      rec.onend = function () { live = false; mic.classList.remove('live'); micLabel.textContent = 'Speak your booking'; micHint.textContent = 'Got it. Check the notes, then fill in the starred fields.'; };
-      rec.onerror = function (ev) { micHint.textContent = ev.error === 'not-allowed' ? 'Microphone permission was blocked. Allow it in the browser, or type below.' : 'Could not hear that. Try again or type below.'; };
+      var failed = false;
+      rec.onstart = function () { live = true; failed = false; mic.classList.add('live'); micState = 'live'; refreshMic(); };
+      rec.onend = function () { live = false; mic.classList.remove('live'); if (!failed) micState = 'done'; refreshMic(); };
+      rec.onerror = function (ev) { failed = true; micState = ev.error === 'not-allowed' ? 'blocked' : 'fail'; refreshMic(); };
       rec.start();
     });
   }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
@@ -22,51 +22,54 @@
     <nav class="nav" aria-label="Main">
       <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="30" height="30"><span>TazaFasal</span></a>
       <div class="pills">
-        <a href="#home" class="on">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#how">Solutions</a>
-        <a href="#calc">Pricing</a>
-        <a href="#partners">Cold Stores</a>
+        <a href="#home" class="on" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About Us</a>
+        <a href="#how" data-i18n="navHow">How It Works</a>
+        <a href="#calc" data-i18n="navPricing">Pricing</a>
+        <a href="#partners" data-i18n="navStores">Cold Stores</a>
       </div>
-      <a class="pill-btn" href="#book">Contact Us</a>
-      <button class="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-right">
+        <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ur" lang="ur">اردو</button><button type="button" data-lang="pa" lang="pnb">پنجابی</button></div>
+      <a class="pill-btn" href="#book" data-i18n="navContact">Book Now</a>
+      </div>
+      <button class="menu" aria-label="Open menu" data-i18n-aria="openMenu" aria-expanded="false"><span></span><span></span></button>
     </nav>
 
     <div class="hero-copy">
-      <p class="ur-line" lang="ur" dir="rtl">فصل بچائیں، پیسہ بنائیں</p>
-      <h1>Keep Your Crop Fresh,<br>Sell at a <em>Better Price</em></h1>
-      <p class="lead">Store your vegetables and fruit in a cold room near your mandi. Pay only for your crates and days. Book by speaking in Punjabi or Urdu.</p>
+      <p class="ur-line" lang="ur" dir="rtl" data-i18n="slogan">فصل بچائیں، پیسہ بنائیں</p>
+      <h1 data-i18n-html="h1">Keep Your Crop Fresh,<br>Sell at a <em>Better Price</em></h1>
+      <p class="lead" data-i18n="lead">Store your vegetables and fruit in a cold room near your mandi. Pay only for your crates and days. Book by speaking in Punjabi or Urdu.</p>
       <div class="cta">
-        <a class="btn lime" href="#book">Book Cold Storage <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
-        <a class="btn ghost" href="#how">See How It Works</a>
+        <a class="btn lime" href="#book"><span data-i18n="ctaBook">Book Cold Storage</span> <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
+        <a class="btn ghost" href="#how" data-i18n="ctaHow">See How It Works</a>
       </div>
     </div>
 
     <div class="hero-foot">
-      <a href="#about" class="scroll">SCROLL <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5l4-4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></a>
+      <a href="#about" class="scroll"><span data-i18n="scroll">SCROLL</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5l4-4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></a>
       <div class="social">
-        <span class="rate"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#F7A531"/></svg>Pilot 2026</span>
+        <span class="rate"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#F7A531"/></svg><span data-i18n="pilot">Pilot 2026</span></span>
         <span class="stack">
           <span class="faces">
             <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=120&h=120&fit=crop&q=70" alt="">
             <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=120&h=120&fit=crop&q=70" alt="">
             <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=120&h=120&fit=crop&q=70" alt="">
           </span>
-          Built for Farmers
+          <span data-i18n="builtFor">Built for Farmers</span>
         </span>
       </div>
     </div>
   </header>
 
-  <section class="logos" id="strip" aria-label="Where we are starting">
-    <p class="logos-lead">Starting with <b>farmers</b><br>across central Punjab</p>
+  <section class="logos" id="strip" aria-label="Where we are starting" data-i18n-aria="stripAria">
+    <p class="logos-lead" data-i18n-html="stripLead">Starting with <b>farmers</b><br>across central Punjab</p>
     <div class="logo-row">
-      <span class="lg l1"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg>MANDI B.DIN</span>
-      <span class="lg l2">Daska</span>
-      <span class="lg l3"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15 10 4l7 11z" fill="currentColor"/></svg>JHELUM</span>
-      <span class="lg l4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 8 8h-8z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Sialkot</span>
-      <span class="lg l5"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="6" height="10" fill="currentColor"/><rect x="11" y="3" width="6" height="14" fill="currentColor"/></svg>GUJRAT</span>
-      <span class="lg l6">Gujranwala</span>
+      <span class="lg l1"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg><span data-i18n="dMbd">MANDI B.DIN</span></span>
+      <span class="lg l2" data-i18n="dDaska">Daska</span>
+      <span class="lg l3"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15 10 4l7 11z" fill="currentColor"/></svg><span data-i18n="dJhelum">JHELUM</span></span>
+      <span class="lg l4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 8 8h-8z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span data-i18n="dSialkot">Sialkot</span></span>
+      <span class="lg l5"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="6" height="10" fill="currentColor"/><rect x="11" y="3" width="6" height="14" fill="currentColor"/></svg><span data-i18n="dGujrat">GUJRAT</span></span>
+      <span class="lg l6" data-i18n="dGrw">Gujranwala</span>
     </div>
   </section>
 </div>
@@ -76,21 +79,21 @@
   <section class="blk" id="about">
     <div class="about2">
       <div class="about2-copy">
-        <p class="tag">About Us</p>
-        <h2>Farmers lose a big part of their harvest because they <em>can't store it.</em></h2>
-        <p class="muted">Without cold storage nearby, fruit and vegetables start to spoil in days. So everyone sells on harvest day, the mandi floods, and prices crash. TazaFasal gives farmers a cold place to keep their crop, so they can wait for a fair price.</p>
+        <p class="tag" data-i18n="tagAbout">About Us</p>
+        <h2 data-i18n-html="aboutH">Farmers lose a big part of their harvest because they <em>can't store it.</em></h2>
+        <p class="muted" data-i18n="aboutP">Without cold storage nearby, fruit and vegetables start to spoil in days. So everyone sells on harvest day, the mandi floods, and prices crash. TazaFasal gives farmers a cold place to keep their crop, so they can wait for a fair price.</p>
         <div class="probs">
-          <div class="prob"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>No cold store nearby</b><p>Crop spoils within days.</p></div></div>
-          <div class="prob"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Everyone sells together</b><p>Prices crash on harvest day.</p></div></div>
-          <div class="prob"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b>Cash needed now</b><p>Loans from the arhti must be repaid.</p></div></div>
+          <div class="prob"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b data-i18n="p1b">No cold store nearby</b><p data-i18n="p1p">Crop spoils within days.</p></div></div>
+          <div class="prob"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b data-i18n="p2b">Everyone sells together</b><p data-i18n="p2p">Prices crash on harvest day.</p></div></div>
+          <div class="prob"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><b data-i18n="p3b">Cash needed now</b><p data-i18n="p3p">Loans from the arhti must be repaid.</p></div></div>
         </div>
       </div>
       <figure class="about2-photo">
         <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1100&q=75" alt="A farmer working a field with a tractor and oxen" loading="lazy">
         <figcaption class="glass">
-          <span class="ur-small" lang="ur" dir="rtl">ٹھنڈا گودام، منڈی کے پاس</span>
-          <b>Cold storage next to your mandi</b>
-          <span>Pay only for the crates and days you use.</span>
+          <span class="ur-small" lang="ur" dir="rtl" data-i18n="capUr">ٹھنڈا گودام، منڈی کے پاس</span>
+          <b data-i18n="capB">Cold storage next to your mandi</b>
+          <span data-i18n="capP">Pay only for the crates and days you use.</span>
         </figcaption>
       </figure>
     </div>
@@ -102,14 +105,14 @@
       <div class="pf-bg" style="background-image:url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=2000&q=75')" aria-hidden="true"></div>
       <div class="pf-in">
         <div class="pf-head">
-          <p class="tag light">How It Works</p>
-          <h2>From field to fair price in <em>four simple steps</em></h2>
+          <p class="tag light" data-i18n="tagHow">How It Works</p>
+          <h2 data-i18n-html="howH">From field to fair price in <em>four simple steps</em></h2>
         </div>
         <ol class="glass-steps">
-          <li class="glass"><span class="n">01</span><h3>Book by voice</h3><p>Speak in Punjabi or Urdu: your name, crop, crates and days.</p></li>
-          <li class="glass"><span class="n">02</span><h3>Drop off crates</h3><p>Crates are counted and tagged with your name at a cold store near your mandi.</p></li>
-          <li class="glass"><span class="n">03</span><h3>Stay fresh</h3><p>Your crop stays cool for the days you booked. Pay only for what you use.</p></li>
-          <li class="glass"><span class="n">04</span><h3>Sell or wait</h3><p>Every morning we send today's mandi price and tell you: sell now, or wait.</p></li>
+          <li class="glass"><span class="n">01</span><h3 data-i18n="s1h">Book by voice</h3><p data-i18n="s1p">Speak in Punjabi or Urdu: your name, crop, crates and days.</p></li>
+          <li class="glass"><span class="n">02</span><h3 data-i18n="s2h">Drop off crates</h3><p data-i18n="s2p">Crates are counted and tagged with your name at a cold store near your mandi.</p></li>
+          <li class="glass"><span class="n">03</span><h3 data-i18n="s3h">Stay fresh</h3><p data-i18n="s3p">Your crop stays cool for the days you booked. Pay only for what you use.</p></li>
+          <li class="glass"><span class="n">04</span><h3 data-i18n="s4h">Sell or wait</h3><p data-i18n="s4p">Every morning we send today's mandi price and tell you: sell now, or wait.</p></li>
         </ol>
       </div>
     </div>
@@ -119,20 +122,20 @@
   <section class="blk" id="calc">
     <div class="calc2">
       <div class="calc2-left">
-        <p class="tag">Pricing</p>
-        <h2>Pay per crate, per day. <em>See if waiting pays.</em></h2>
+        <p class="tag" data-i18n="tagPricing">Pricing</p>
+        <h2 data-i18n-html="priceH">Pay per crate, per day. <em>See if waiting pays.</em></h2>
         <form class="calc-form" id="calcForm" novalidate>
-          <label>Crates<input name="crates" type="number" min="1" inputmode="numeric" placeholder="20"></label>
-          <label>Days<input name="days" type="number" min="1" inputmode="numeric" placeholder="7"></label>
-          <label>Rent (Rs / crate / day)<input name="rate" type="number" min="0" inputmode="numeric" placeholder="Ask us"></label>
-          <label>Price today (Rs / crate)<input name="now" type="number" min="0" inputmode="numeric"></label>
-          <label class="full">Price you expect later (Rs / crate)<input name="later" type="number" min="0" inputmode="numeric"></label>
+          <label><span data-i18n="lCrates">Crates</span><input name="crates" type="number" min="1" inputmode="numeric" placeholder="20"></label>
+          <label><span data-i18n="lDays">Days</span><input name="days" type="number" min="1" inputmode="numeric" placeholder="7"></label>
+          <label><span data-i18n="lRent">Rent (Rs / crate / day)</span><input name="rate" type="number" min="0" inputmode="numeric" placeholder="Ask us" data-i18n-ph="phAsk"></label>
+          <label><span data-i18n="lNow">Price today (Rs / crate)</span><input name="now" type="number" min="0" inputmode="numeric"></label>
+          <label class="full"><span data-i18n="lLater">Price you expect later (Rs / crate)</span><input name="later" type="number" min="0" inputmode="numeric"></label>
         </form>
       </div>
       <div class="calc2-right">
-        <p class="calc-label">Your result</p>
-        <div class="out2" id="calcOut" aria-live="polite">Fill in the numbers to see the result.</div>
-        <p class="calc-note">Use your own numbers. We never guess prices for you.</p>
+        <p class="calc-label" data-i18n="yourResult">Your result</p>
+        <div class="out2" id="calcOut" aria-live="polite" data-i18n="calcEmpty">Fill in the numbers to see the result.</div>
+        <p class="calc-note" data-i18n="calcNote">Use your own numbers. We never guess prices for you.</p>
       </div>
     </div>
   </section>
@@ -143,31 +146,31 @@
       <div class="book2-photo">
         <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1100&q=75" alt="Fresh vegetables ready for the mandi" loading="lazy">
         <div class="book2-over">
-          <p class="tag light">Book Storage</p>
-          <h2>Reserve your space in <em>one minute</em></h2>
-          <p class="ur-big" lang="ur" dir="rtl">مائیک دبائیں اور بولیں</p>
-          <p class="book2-sub">Tap the microphone and speak, or fill in the form. You get a booking number straight away, and we call you to confirm.</p>
+          <p class="tag light" data-i18n="tagBook">Book Storage</p>
+          <h2 data-i18n-html="bookH">Reserve your space in <em>one minute</em></h2>
+          <p class="ur-big" lang="ur" dir="rtl" data-i18n="bookUr">مائیک دبائیں اور بولیں</p>
+          <p class="book2-sub" data-i18n="bookSub">Tap the microphone and speak, or fill in the form. You get a booking number straight away, and we call you to confirm.</p>
         </div>
       </div>
       <form class="book2-form" id="bookForm" novalidate>
         <div class="voice">
-          <button type="button" class="mic" id="mic" aria-label="Speak your booking"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+          <button type="button" class="mic" id="mic" aria-label="Speak your booking" data-i18n-aria="micAria"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
           <div><b id="micLabel">Speak your booking</b><p class="hint" id="micHint">Works in Chrome or Edge. What you say goes into the notes.</p></div>
         </div>
         <div class="grid">
-          <label>Your name *<input name="name" required autocomplete="name" dir="auto"></label>
-          <label>Phone (WhatsApp) *<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></label>
-          <label>Village<input name="village" dir="auto"></label>
-          <label>District<input name="district" dir="auto"></label>
-          <label>Crop *<select name="crop" required><option value="">Choose</option><option>Potato</option><option>Tomato</option><option>Onion</option><option>Mango</option><option>Citrus (kinnow)</option><option>Mixed vegetables</option><option>Other</option></select></label>
-          <label>Crates *<input name="crates" required type="number" min="1" inputmode="numeric"></label>
-          <label>Days *<select name="days" required><option value="">Choose</option><option>1–3 days</option><option>4–7 days</option><option>8–14 days</option><option>15+ days</option></select></label>
-          <label>Nearest mandi<input name="mandi" dir="auto"></label>
-          <label class="full">Notes<textarea name="notes" rows="2" dir="auto"></textarea></label>
+          <label><span data-i18n="fName">Your name *</span><input name="name" required autocomplete="name" dir="auto"></label>
+          <label><span data-i18n="fPhone">Phone (WhatsApp) *</span><input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></label>
+          <label><span data-i18n="fVillage">Village</span><input name="village" dir="auto"></label>
+          <label><span data-i18n="fDistrict">District</span><input name="district" dir="auto"></label>
+          <label><span data-i18n="fCrop">Crop *</span><select name="crop" required><option value="" data-i18n="choose">Choose</option><option value="Potato" data-i18n="cPotato">Potato</option><option value="Tomato" data-i18n="cTomato">Tomato</option><option value="Onion" data-i18n="cOnion">Onion</option><option value="Mango" data-i18n="cMango">Mango</option><option value="Citrus (kinnow)" data-i18n="cCitrus">Citrus (kinnow)</option><option value="Mixed vegetables" data-i18n="cMixed">Mixed vegetables</option><option value="Other" data-i18n="cOther">Other</option></select></label>
+          <label><span data-i18n="fCrates">Crates *</span><input name="crates" required type="number" min="1" inputmode="numeric"></label>
+          <label><span data-i18n="fDays">Days *</span><select name="days" required><option value="" data-i18n="choose">Choose</option><option value="1–3 days" data-i18n="d13">1–3 days</option><option value="4–7 days" data-i18n="d47">4–7 days</option><option value="8–14 days" data-i18n="d814">8–14 days</option><option value="15+ days" data-i18n="d15">15+ days</option></select></label>
+          <label><span data-i18n="fMandi">Nearest mandi</span><input name="mandi" dir="auto"></label>
+          <label class="full"><span data-i18n="fNotes">Notes</span><textarea name="notes" rows="2" dir="auto"></textarea></label>
         </div>
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check"><input type="checkbox" name="consent" required> I agree that TazaFasal may contact me about this booking.</label>
-        <button class="btn lime full" type="submit">Book My Storage</button>
+        <label class="check"><input type="checkbox" name="consent" required> <span data-i18n="consent">I agree that TazaFasal may contact me about this booking.</span></label>
+        <button class="btn lime full" type="submit" data-i18n="bookBtn">Book My Storage</button>
         <p class="msg" id="bookMsg" role="status"></p>
       </form>
     </div>
@@ -179,21 +182,21 @@
       <div class="pf-bg" style="background-image:url('https://images.unsplash.com/photo-1620200423727-8127f75d7f53?w=2000&q=75')" aria-hidden="true"></div>
       <div class="pf-in partner2-in">
         <div class="partner2-copy">
-          <p class="tag light">Cold Stores</p>
-          <h2>Own a cold store? <em>Fill your empty space.</em></h2>
-          <p class="pf-sub">We bring farmers' crates to your unused space and pay you for every crate, every day. No marketing or booking work for you.</p>
-          <ul class="ticks"><li>Paid per crate, per day</li><li>We count and tag every crate</li><li>You choose how much space to list</li></ul>
+          <p class="tag light" data-i18n="tagStores">Cold Stores</p>
+          <h2 data-i18n-html="storesH">Own a cold store? <em>Fill your empty space.</em></h2>
+          <p class="pf-sub" data-i18n="storesP">We bring farmers' crates to your unused space and pay you for every crate, every day. No marketing or booking work for you.</p>
+          <ul class="ticks"><li data-i18n="t1">Paid per crate, per day</li><li data-i18n="t2">We count and tag every crate</li><li data-i18n="t3">You choose how much space to list</li></ul>
         </div>
         <form class="glass-form" id="partnerForm" novalidate>
-          <b class="gf-title">List your spare space</b>
-          <label>Cold store name *<input name="store" required dir="auto"></label>
-          <label>Your name *<input name="owner" required autocomplete="name" dir="auto"></label>
-          <label>Phone *<input name="phone" required type="tel" inputmode="tel" placeholder="03xx xxxxxxx"></label>
-          <label>Location *<input name="location" required dir="auto" placeholder="City or mandi"></label>
-          <label>Free space (crates)<input name="free" type="number" min="1" inputmode="numeric"></label>
-          <label>Your rate (Rs / crate / day)<input name="rate" type="number" min="0" inputmode="numeric"></label>
+          <b class="gf-title" data-i18n="gfTitle">List your spare space</b>
+          <label><span data-i18n="gStore">Cold store name *</span><input name="store" required dir="auto"></label>
+          <label><span data-i18n="fName">Your name *</span><input name="owner" required autocomplete="name" dir="auto"></label>
+          <label><span data-i18n="gPhone">Phone *</span><input name="phone" required type="tel" inputmode="tel" placeholder="03xx xxxxxxx"></label>
+          <label><span data-i18n="gLoc">Location *</span><input name="location" required dir="auto" placeholder="City or mandi" data-i18n-ph="phCity"></label>
+          <label><span data-i18n="gFree">Free space (crates)</span><input name="free" type="number" min="1" inputmode="numeric"></label>
+          <label><span data-i18n="gRate">Your rate (Rs / crate / day)</span><input name="rate" type="number" min="0" inputmode="numeric"></label>
           <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="btn lime full" type="submit">Send My Details <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+          <button class="btn lime full" type="submit"><span data-i18n="gBtn">Send My Details</span> <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
           <p class="msg full" id="partnerMsg" role="status"></p>
         </form>
       </div>
@@ -205,22 +208,23 @@
   <div class="foot2-in">
     <div class="foot2-top">
       <div>
-        <p class="ur-hero" lang="ur" dir="rtl">فصل بچائیں، پیسہ بنائیں</p>
-        <h2>Keep your crop fresh. <em>Sell at a better price.</em></h2>
+        <p class="ur-hero" lang="ur" dir="rtl" data-i18n="slogan">فصل بچائیں، پیسہ بنائیں</p>
+        <h2 data-i18n-html="footH">Keep your crop fresh. <em>Sell at a better price.</em></h2>
       </div>
-      <a class="btn lime" href="#book">Book Cold Storage <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
+      <a class="btn lime" href="#book"><span data-i18n="ctaBook">Book Cold Storage</span> <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
     </div>
     <div class="foot2-mid">
       <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="30" height="30"><span>TazaFasal</span></a>
-      <nav class="foot2-links" aria-label="Footer"><a href="#about">About</a><a href="#how">How it works</a><a href="#calc">Pricing</a><a href="#book">Book</a><a href="#partners">Cold stores</a></nav>
+      <nav class="foot2-links" aria-label="Footer"><a href="#about" data-i18n="fAbout">About</a><a href="#how" data-i18n="fHow">How it works</a><a href="#calc" data-i18n="fPricing">Pricing</a><a href="#book" data-i18n="fBook">Book</a><a href="#partners" data-i18n="fStores">Cold stores</a></nav>
     </div>
-    <p class="foot2-small">A student project for Aspire Pakistan National Idea Bank 2026 · Photos: Unsplash and Pexels</p>
+    <p class="foot2-small" data-i18n="footSmall">A student project for Aspire Pakistan National Idea Bank 2026 · Photos: Unsplash and Pexels</p>
     <div class="foot2-word" aria-hidden="true">TazaFasal</div>
   </div>
 </footer>
 
-<script src="js/config.js"></script>
-<script src="js/api.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/i18n.js?v=4"></script>
+<script src="js/api.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
