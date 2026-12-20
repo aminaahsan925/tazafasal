@@ -95,6 +95,7 @@
     fb3: ['The app is very good. We need students and people like this, who bring new ideas to farming with software like this, and we don\'t have to spend much money.', 'یہ ایپ بہت اچھی ہے۔ ہمیں ایسے طلبہ اور لوگوں کی ضرورت ہے جو اس طرح کے سافٹ ویئر سے زراعت میں نئی سوچ لائیں، اور ہمیں زیادہ پیسے بھی خرچ نہیں کرنے پڑتے۔', 'ایہہ ایپ بہت چنگی اے۔ سانوں اجیہے طالب علماں تے لوکاں دی لوڑ اے جو ایہو جہے سافٹ ویئر نال زراعت وچ نویں سوچ لیاون، تے سانوں بہتے پیسے وی نہیں لانے پیندے۔'],
     fb4n: ['Ali', 'علی', 'علی'],
     fb4: ['Through this app we have made a good profit.', 'اس ایپ کے ذریعے ہمیں بہت منافع ہوا ہے۔', 'ایس ایپ دے ذریعے سانوں بڑا منافع ہویا اے۔'],
+    fBm: ['Business model', 'بزنس ماڈل', 'بزنس ماڈل'],
     fFb: ['Feedback', 'رائے', 'رائے'],
 
     // Booking

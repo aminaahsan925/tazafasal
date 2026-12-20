@@ -5,7 +5,8 @@ Cold storage by the crate near the mandi. Farmers book by voice in Punjabi or Ur
 A student project for Aspire Pakistan National Idea Bank 2026.
 
 **Live site:** https://tazafasal.vercel.app (English, Urdu and Punjabi: add `?lang=ur` or `?lang=pa`)  
-**Team dashboard:** https://tazafasal.vercel.app/admin.html
+**Team dashboard:** https://tazafasal.vercel.app/admin.html  
+**Business model:** https://tazafasal.vercel.app/business-model.html (store your crop, get cash now, sell when the price is right)
 
 Hosted on Vercel, connected to this GitHub repo: every push to `main` goes live automatically.
 
