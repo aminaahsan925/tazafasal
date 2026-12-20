@@ -204,3 +204,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#86A93A;box-sh
 .receipt a{display:inline-block;margin-top:8px;font-weight:600}
 button[disabled]{opacity:.6;cursor:progress}
 @media (max-width:560px){.lead-form{grid-template-columns:1fr}}
+
+/* Urdu line above the headline */
+.ur-line{text-align:left;font:600 21px/2 'Noto Nastaliq Urdu',serif;color:var(--lime);margin:0 0 6px;text-shadow:0 1px 16px rgba(0,0,0,.25)}
+@media (max-width:560px){.ur-line{font-size:17px}}
