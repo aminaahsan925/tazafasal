@@ -82,6 +82,21 @@
     calcGain: ['You keep <strong>{net} more</strong> by waiting.', 'انتظار کرنے سے آپ کو <strong>{net} زیادہ</strong> ملیں گے۔', 'اڈیک کرن نال تہانوں <strong>{net} ودھ</strong> ملن گے۔'],
     calcLoss: ['Waiting does not pay at these prices: you would be {loss} worse off. Sell now.', 'ان قیمتوں پر انتظار فائدہ مند نہیں: آپ کو {loss} کا نقصان ہوگا۔ ابھی بیچیں۔', 'ایہناں مُلاں تے اڈیک فیدے والی نہیں: تہانوں {loss} دا گھاٹا ہووے گا۔ ہُنے ویچو۔'],
 
+    // Farmer feedback (Daska)
+    tagFb: ['Farmer Feedback', 'کسانوں کی رائے', 'کساناں دی رائے'],
+    fbH: ['What farmers in Daska <em>say about us</em>', 'ڈسکہ کے کسان <em>ہمارے بارے میں کیا کہتے ہیں</em>', 'ڈسکہ دے کسان <em>ساڈے بارے کی آکھدے نیں</em>'],
+    fbSub: ['Real words from farmers we spoke to in Daska.', 'ڈسکہ کے کسانوں کی اپنی زبان میں رائے۔', 'ڈسکہ دے کساناں دی اپنی بولی وچ رائے۔'],
+    fbWhere: ['Farmer, Daska', 'کسان، ڈسکہ', 'کسان، ڈسکہ'],
+    fb1n: ['Allah Ditta', 'اللہ دتہ', 'اللہ دتہ'],
+    fb1: ['We needed an app like this, one that makes our hard work easier.', 'ہمیں ایسی ہی ایپ چاہیے تھی جو ہماری مشکل آسان کرے۔', 'ایس طرح دی ایپ سانوں چاہیدی سی جو ساڈی مشکل نوں آسان کرے۔'],
+    fb2n: ['Shakil', 'شکیل', 'شکیل'],
+    fb2: ['A really good app. The people who made it have done great work. This app has been a big help to us farmers.', 'بہت اچھی ایپ ہے۔ جنہوں نے یہ ایپ بنائی انہوں نے بہت اچھا کام کیا ہے۔ اس ایپ سے ہم کسانوں کی بڑی مدد ہوئی ہے۔', 'بڑی چنگی ایپ اے۔ جنہاں نے ایہہ ایپ بنائی اوہناں نے بڑا چنگا کم کیتا اے۔ ایپ بنا کے اسیں کساناں دی بڑی مدد ہوئی اے۔'],
+    fb3n: ['Adil', 'عادل', 'عادل'],
+    fb3: ['The app is very good. We need students and people like this, who bring new ideas to farming with software like this, and we don\'t have to spend much money.', 'یہ ایپ بہت اچھی ہے۔ ہمیں ایسے طلبہ اور لوگوں کی ضرورت ہے جو اس طرح کے سافٹ ویئر سے زراعت میں نئی سوچ لائیں، اور ہمیں زیادہ پیسے بھی خرچ نہیں کرنے پڑتے۔', 'ایہہ ایپ بہت چنگی اے۔ سانوں اجیہے طالب علماں تے لوکاں دی لوڑ اے جو ایہو جہے سافٹ ویئر نال زراعت وچ نویں سوچ لیاون، تے سانوں بہتے پیسے وی نہیں لانے پیندے۔'],
+    fb4n: ['Ali', 'علی', 'علی'],
+    fb4: ['Through this app we have made a good profit.', 'اس ایپ کے ذریعے ہمیں بہت منافع ہوا ہے۔', 'ایس ایپ دے ذریعے سانوں بڑا منافع ہویا اے۔'],
+    fFb: ['Feedback', 'رائے', 'رائے'],
+
     // Booking
     tagBook: ['Book Storage', 'بکنگ', 'بکنگ'],
     bookH: ['Reserve your space in <em>one minute</em>', '<em>ایک منٹ</em> میں اپنی جگہ بک کریں', '<em>اک منٹ</em> وچ اپنی تھاں بک کرو'],
@@ -230,6 +245,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
       var on = b.getAttribute('data-lang') === current;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.fb-card'), function (c) {
+      var n = c.querySelector('figcaption b'), av = c.querySelector('.av');
+      if (n && av) av.textContent = n.textContent.trim().charAt(0);
     });
     document.dispatchEvent(new CustomEvent('tf:lang', { detail: current }));
   }

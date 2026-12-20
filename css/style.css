@@ -360,3 +360,31 @@ html.rtl .foot2-word{direction:ltr;text-align:left}
 .hp{left:0!important;top:0;clip-path:inset(50%);opacity:0;pointer-events:none}
 .hp,.hp input{width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden}
 html,body{overflow-x:clip}
+
+/* Farmer feedback */
+.fb{background:#fff;padding:64px 56px;box-shadow:0 30px 60px -45px rgba(20,40,20,.35)}
+.fb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.fb-head h2{max-width:620px}
+.fb-head .muted{max-width:320px}
+.fb-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:40px}
+.fb-card{margin:0;position:relative;display:flex;flex-direction:column;gap:22px;padding:30px;border-radius:22px;background:#F3F6EC;border:1px solid var(--line);transition:transform .25s}
+.fb-card:hover{transform:translateY(-4px)}
+.fb-card:nth-child(2),.fb-card:nth-child(3){grid-column:auto}
+.fb-card:nth-child(3){order:4}
+.fb-card:nth-child(4){order:3}
+.fb-card.big:first-child{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fb-card .q{width:30px;height:22px;color:#8DB82A}
+.fb-card.big:first-child .q{color:var(--lime)}
+.fb-card blockquote{margin:0;font:400 19px/1.55 var(--sans);letter-spacing:-.01em;flex:1}
+.fb-card.big blockquote{font-size:22px}
+.fb-card figcaption{display:flex;align-items:center;gap:12px}
+.fb-card figcaption b{display:block;font:500 15.5px var(--sans)}
+.fb-card figcaption small{display:block;font:400 13px Inter,var(--sans);color:var(--ink2)}
+.fb-card.big:first-child figcaption small{color:rgba(255,255,255,.6)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--forest);font:600 16px var(--sans);flex:none}
+html.rtl .fb-card blockquote{font-size:18px;line-height:2.1}
+html.rtl .fb-card.big blockquote{font-size:21px}
+html.rtl .fb-card .q{transform:scaleX(-1)}
+html.rtl .fb-card :is(blockquote,small){font-family:'Noto Nastaliq Urdu',serif}
+@media (max-width:1080px){.fb-grid{grid-template-columns:1fr}.fb-card:nth-child(n){order:0}}
+@media (max-width:640px){.fb{padding:36px 20px}.fb-card{padding:24px}.fb-card.big blockquote,.fb-card blockquote{font-size:17px}}
