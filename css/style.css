@@ -208,3 +208,114 @@ button[disabled]{opacity:.6;cursor:progress}
 /* Urdu line above the headline */
 .ur-line{text-align:left;font:600 21px/2 'Noto Nastaliq Urdu',serif;color:var(--lime);margin:0 0 6px;text-shadow:0 1px 16px rgba(0,0,0,.25)}
 @media (max-width:560px){.ur-line{font-size:17px}}
+
+/* ═══════════ v3: sections in the same framed style as the hero ═══════════ */
+body{background:#F2F4EE}
+.backdrop::after{background:linear-gradient(180deg,rgba(242,244,238,0) 55%,#F2F4EE 92%)}
+.blk{max-width:1320px;margin:28px auto 0;padding:0 44px}
+.blk h2{font:500 clamp(30px,3.3vw,46px)/1.08 var(--sans);letter-spacing:-.035em}
+.blk h2 em{color:#5E8A1C}
+.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.28);color:#fff}
+.tag.light{color:rgba(255,255,255,.85)}
+.tag.light::before{background:var(--lime);box-shadow:0 0 0 4px rgba(211,242,74,.25)}
+
+/* About */
+.about2{display:grid;grid-template-columns:1.05fr 1fr;background:#fff;min-height:560px;box-shadow:0 30px 60px -45px rgba(20,40,20,.35)}
+.about2-copy{padding:64px 56px;display:flex;flex-direction:column}
+.about2-copy .muted{max-width:520px}
+.probs{display:grid;gap:12px;margin-top:auto;padding-top:36px}
+.prob{display:flex;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;transition:border-color .2s,transform .2s}
+.prob:hover{border-color:#C9DB95;transform:translateX(4px)}
+.prob b{font:500 16px var(--sans)}
+.prob p{font:400 14px Inter,var(--sans);color:var(--ink2);margin-top:2px}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--forest)}
+.ico svg{width:22px;height:22px}
+.about2-photo{position:relative;margin:0;overflow:hidden;min-height:420px}
+.about2-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.about2-photo:hover img{transform:scale(1.04)}
+.about2-photo figcaption{position:absolute;left:24px;right:24px;bottom:24px;padding:20px 22px;border-radius:18px;display:flex;flex-direction:column;gap:4px}
+.about2-photo figcaption b{font:500 20px var(--sans);letter-spacing:-.02em}
+.about2-photo figcaption span{font:400 14px Inter,var(--sans);color:rgba(255,255,255,.85)}
+.ur-small{font:600 17px/1.9 'Noto Nastaliq Urdu',serif!important;color:var(--lime)!important;text-align:left}
+
+/* Photo frames (How it works, Cold stores) */
+.photo-frame{position:relative;overflow:hidden;color:#fff;background:#24401f}
+.pf-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.pf-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,12,.55) 0%,rgba(8,22,12,.35) 40%,rgba(8,22,12,.75) 100%)}
+.pf-in{position:relative;z-index:1;padding:64px 56px}
+.pf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.pf-head h2{max-width:620px}
+.photo-frame h2 em{color:var(--lime)}
+.pf-sub{margin-top:18px;max-width:460px;font:400 16px/1.65 Inter,var(--sans);color:rgba(255,255,255,.82)}
+.glass-steps{list-style:none;margin:150px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.glass-steps li{border-radius:20px;padding:24px 22px 26px;transition:transform .25s,background .25s}
+.glass-steps li:hover{transform:translateY(-6px);background:rgba(255,255,255,.22)}
+.glass-steps .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--forest);font:600 13px var(--sans)}
+.glass-steps h3{margin:22px 0 8px;font:500 20px var(--sans);letter-spacing:-.02em}
+.glass-steps p{font:400 14.5px/1.55 Inter,var(--sans);color:rgba(255,255,255,.82)}
+
+/* Calculator */
+.calc2{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;box-shadow:0 30px 60px -45px rgba(20,40,20,.35)}
+.calc2-left{padding:64px 56px}
+.calc-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.calc2-right{background:var(--forest);color:#fff;padding:64px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.calc2-right::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;top:-160px;background:radial-gradient(circle,rgba(211,242,74,.35),rgba(211,242,74,0) 70%)}
+.calc-label{position:relative;font:500 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.out2{position:relative;margin-top:16px;font:400 19px/1.65 Inter,var(--sans);color:rgba(255,255,255,.9)}
+.out2 strong{display:inline-block;font:400 44px/1.1 var(--serif);font-style:italic;color:var(--lime);margin:4px 0}
+.calc-note{position:relative;margin-top:28px;font:400 13px Inter,var(--sans);color:rgba(255,255,255,.55)}
+
+/* Booking */
+.book2{display:grid;grid-template-columns:1fr 1.1fr;background:#fff;box-shadow:0 30px 60px -45px rgba(20,40,20,.35)}
+.book2-photo{position:relative;overflow:hidden;min-height:640px;color:#fff}
+.book2-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book2-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,12,.2) 0%,rgba(8,22,12,.25) 35%,rgba(8,22,12,.85) 100%)}
+.book2-over{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:48px}
+.book2-over h2 em{color:var(--lime)}
+.ur-big{margin-bottom:6px;font:600 26px/2.2 'Noto Nastaliq Urdu',serif;color:var(--lime);margin-top:10px;text-align:left}
+.book2-sub{font:400 15.5px/1.6 Inter,var(--sans);color:rgba(255,255,255,.85);max-width:420px}
+.book2-form{padding:48px}
+.book2-form .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 16px}
+
+/* Cold stores */
+.partner2-in{display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:center;font:500 15px var(--sans)}
+.ticks li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2313261A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.glass-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px;border-radius:22px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.gf-title{grid-column:1/-1;font:500 20px var(--sans);letter-spacing:-.02em;margin-bottom:4px}
+.glass-form .btn{grid-column:1/-1;margin-top:4px}
+
+/* Footer */
+.foot2{margin-bottom:28px}
+.foot2-in{background:var(--forest);color:#fff;padding:64px 56px 0;overflow:hidden;position:relative}
+.foot2-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot2-top h2{max-width:640px}
+.foot2-top h2 em{color:var(--lime)}
+.ur-hero{font:600 30px/2 'Noto Nastaliq Urdu',serif;color:var(--lime);text-align:left}
+.foot2-mid{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 0 10px}
+.foot2-mid .brand{color:#fff}
+.foot2-links{display:flex;gap:6px;flex-wrap:wrap}
+.foot2-links a{padding:8px 14px;border-radius:999px;text-decoration:none;font:500 14px var(--sans);color:rgba(255,255,255,.75)}
+.foot2-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.foot2-small{font:400 12.5px Inter,var(--sans);color:rgba(255,255,255,.45)}
+.foot2-word{font:600 clamp(80px,17vw,250px)/.8 var(--sans);letter-spacing:-.06em;color:rgba(255,255,255,.06);margin:30px 0 -0.12em;white-space:nowrap;user-select:none}
+
+/* Responsive */
+@media (max-width:1080px){
+  .blk{padding:0 20px;margin-top:20px}
+  .about2,.calc2,.book2{grid-template-columns:1fr}
+  .about2-photo{min-height:360px}
+  .glass-steps{grid-template-columns:1fr 1fr;margin-top:60px}
+  .partner2-in{grid-template-columns:1fr}
+  .book2-photo{min-height:420px}
+}
+@media (max-width:640px){
+  .blk{padding:0 10px;margin-top:10px}
+  .about2-copy,.calc2-left,.pf-in,.book2-form{padding:36px 20px}
+  .calc2-right{padding:40px 22px}
+  .book2-over{padding:28px 20px}
+  .glass-steps,.calc-form,.book2-form .grid,.glass-form{grid-template-columns:1fr}
+  .foot2-in{padding:44px 20px 0}
+  .ur-hero{font-size:24px}
+}

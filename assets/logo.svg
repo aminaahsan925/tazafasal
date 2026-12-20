@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#C6F432"/><path d="M11 14.5c5-3 13-3 18 0M11 20c5-3 13-3 18 0M11 25.5c5-3 13-3 18 0" stroke="#173B12" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#D4F44A"/>
+  <g fill="none" stroke="#14301A" stroke-width="5.5" stroke-linejoin="miter" stroke-linecap="butt">
+    <!-- outer roof -->
+    <path d="M12 44 50 16 88 44"/>
+    <!-- inner roof and walls, open at the bottom middle for the sprout -->
+    <path d="M24 46 50 28 76 46"/>
+    <path d="M28 44V80H43"/>
+    <path d="M72 44V80H57"/>
+  </g>
+  <!-- sprout -->
+  <path d="M50 81V60" stroke="#14301A" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M50 62c0-10 6-17 17-18 1 11-6 18-17 18z" fill="#14301A"/>
+  <path d="M48 66c-9 0-15-5-16-14 9-1 15 4 16 14z" fill="#14301A"/>
+</svg>
