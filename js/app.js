@@ -193,6 +193,7 @@
     micState = 'none'; refreshMic();
     mic.disabled = true; mic.style.opacity = .5;
   } else {
+    refreshMic();
     var rec = null, live = false;
     mic.addEventListener('click', function () {
       if (live) { rec.stop(); return; }
