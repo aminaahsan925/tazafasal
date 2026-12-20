@@ -193,3 +193,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#86A93A;box-sh
 .hero-bg::before{content:"";position:absolute;inset:0;z-index:0;mix-blend-mode:multiply;
   background:linear-gradient(180deg,rgba(78,140,214,.85) 0%,rgba(110,165,225,.55) 32%,rgba(255,255,255,0) 62%)}
 .hero-bg::after{z-index:0}
+
+/* backend-connected forms */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;width:100%}
+.lead-form .btn{grid-column:1/-1;margin-top:6px}
+.partner-copy .lead-form .btn{margin-top:6px}
+.receipt{margin-top:10px;padding:16px 18px;border-radius:14px;background:var(--soft);color:var(--ink);line-height:1.7}
+.receipt b{font:600 22px var(--sans);letter-spacing:.02em}
+.receipt a{display:inline-block;margin-top:8px;font-weight:600}
+button[disabled]{opacity:.6;cursor:progress}
+@media (max-width:560px){.lead-form{grid-template-columns:1fr}}

@@ -1,0 +1,54 @@
+[hidden]{display:none!important}
+.admin{background:var(--soft)}
+.abar{display:flex;align-items:center;gap:18px;padding:16px 28px;background:var(--forest);color:#fff;position:sticky;top:0;z-index:5}
+.abar-title{font:500 14px var(--sans);color:rgba(255,255,255,.6)}
+.abar-right{margin-left:auto;display:flex;align-items:center;gap:14px;font:400 13px Inter,var(--sans);color:rgba(255,255,255,.75)}
+.btn.sm{padding:9px 16px;font-size:13px}
+.btn.ghost-dark{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.abar .btn.ghost-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.amain{max-width:1240px;margin:0 auto;padding:28px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.acard.narrow{max-width:440px;margin:60px auto}
+.acard h1{font:500 30px var(--sans);letter-spacing:-.03em}
+.h{font:500 19px var(--sans);letter-spacing:-.02em;margin-bottom:14px}
+.stackf{display:flex;flex-direction:column;gap:12px}
+.stackf .muted{margin:0 0 4px;font-size:14px}
+code{font:13px ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi b{display:block;font:500 28px var(--sans);letter-spacing:-.03em}
+.kpi span{font:400 13px Inter,var(--sans);color:var(--ink2)}
+.kpi.hi{background:var(--lime);border-color:var(--lime)}
+.atabs{display:flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:18px}
+.atabs button{border:0;background:none;padding:9px 18px;border-radius:999px;font:500 14px var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.atabs button.on{background:var(--forest);color:#fff}
+.atools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.atools input{flex:1;min-width:220px}
+.atools select{width:auto}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+.acard .tablewrap{border:0;border-radius:0}
+.atable{width:100%;border-collapse:collapse;font:400 14px Inter,var(--sans)}
+.atable th{text-align:left;font:500 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.atable td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.atable tr:last-child td{border-bottom:0}
+.atable .sub{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.atable select{padding:7px 10px;font-size:13px;width:auto}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font:500 12.5px var(--sans);white-space:nowrap}
+.pill.sell{background:#DDF5C6;color:#2F5E0E}
+.pill.wait{background:#FCE6D8;color:#9A3B12}
+.pill.none{background:var(--soft);color:var(--ink2)}
+.adv a{display:block;margin-top:6px;font:500 13px var(--sans)}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
+.room{padding:14px 0;border-bottom:1px solid var(--line)}
+.room:last-child{border:0}
+.room-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.room small{color:var(--ink2);font:400 13px Inter,var(--sans)}
+.bar{height:8px;border-radius:8px;background:var(--soft);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--forest);border-radius:8px}
+.room button{border:0;background:none;color:var(--ink2);font:500 12.5px var(--sans);cursor:pointer;padding:0;margin-top:6px;text-decoration:underline}
+.price-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font:400 14px Inter,var(--sans)}
+.price-row:last-child{border:0}
+.up{color:#2F6B12;font-weight:600}.down{color:#B42318;font-weight:600}
+.note{margin-top:10px;font:400 13px Inter,var(--sans);color:var(--ink2)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.amain{padding:16px}.abar{padding:14px 16px}.abar-title{display:none}}

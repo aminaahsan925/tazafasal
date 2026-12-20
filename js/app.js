@@ -83,23 +83,97 @@
       'Nearest mandi: ' + (f.mandi.value.trim() || '-'),
       'Notes: ' + (f.notes.value.trim() || '-')
     ].join('\n');
-    var url = waUrl(text);
-    msg.className = 'msg ok';
-    if (url) {
-      msg.textContent = 'Opening WhatsApp. Press send there to finish your booking.';
-      window.open(url, '_blank', 'noopener');
-    } else {
-      msg.innerHTML = 'Booking ready. Our WhatsApp number is not set up on this site yet, so copy this and send it to the TazaFasal team:';
-      var pre = document.createElement('pre'); pre.textContent = text; msg.appendChild(pre);
+
+    // Bots fill the hidden "website" field; real people never see it.
+    if (f.website && f.website.value) { msg.className = 'msg ok'; msg.textContent = 'Thank you.'; form.reset(); return; }
+
+    function fallback(reason) {
+      var url = waUrl(text);
+      msg.className = 'msg ' + (reason ? 'err' : 'ok');
+      msg.textContent = (reason ? reason + ' ' : '') + (url ? 'You can send your booking on WhatsApp instead:' : 'Copy this and send it to the TazaFasal team:');
+      if (url) {
+        var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        a.className = 'btn lime'; a.style.marginTop = '10px'; a.textContent = 'Send on WhatsApp';
+        msg.appendChild(document.createElement('br')); msg.appendChild(a);
+      } else {
+        var pre = document.createElement('pre'); pre.textContent = text; msg.appendChild(pre);
+      }
     }
+
+    var api = window.TazaApi;
+    if (!api || !api.configured()) { fallback(''); return; }
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Booking…';
+    msg.className = 'msg'; msg.textContent = '';
+    api.rpc('create_booking', {
+      p_name: f.name.value.trim(),
+      p_phone: phone,
+      p_crop: f.crop.value,
+      p_crates: Math.round(num(f.crates.value)),
+      p_days_label: f.days.value,
+      p_village: f.village.value.trim() || null,
+      p_district: f.district.value.trim() || null,
+      p_mandi: f.mandi.value.trim() || null,
+      p_notes: f.notes.value.trim() || null
+    }).then(function (r) {
+      msg.className = 'msg ok';
+      msg.textContent = '';
+      var box = document.createElement('div'); box.className = 'receipt';
+      var line = function (s) { var p = document.createElement('div'); p.textContent = s; box.appendChild(p); };
+      var ref = document.createElement('b'); ref.textContent = r.ref; box.appendChild(ref);
+      if (r.status === 'booked') {
+        line('Space booked at ' + r.room + (r.mandi ? ', ' + r.mandi : '') + '.');
+        if (r.rate != null) line('Rent: Rs ' + r.rate + ' per crate per day (about ' + rs(r.estimated_cost) + ' for ' + r.days + ' days).');
+        line('We will call you to confirm the drop-off time. Keep your booking number.');
+      } else {
+        line('All nearby cold rooms are full right now, so you are on the waiting list.');
+        line('We will call you as soon as space opens. Keep your booking number.');
+      }
+      var wa = waUrl('Assalam o Alaikum. My TazaFasal booking number is ' + r.ref + '.');
+      if (wa) { var a = document.createElement('a'); a.href = wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Message us on WhatsApp'; box.appendChild(a); }
+      msg.appendChild(box);
+      form.reset();
+    }).catch(function (err) {
+      fallback(err && err.message ? err.message : 'Could not save your booking.');
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'Book My Storage';
+    });
   });
 
-  // Partner button
-  var pb = $('#partnerBtn');
-  pb.addEventListener('click', function (e) {
-    var url = waUrl('Assalam o Alaikum. I own a cold store and have spare space to list with TazaFasal.\nCold store name:\nLocation:\nFree space (crates):\nRate per crate per day:');
-    if (url) { pb.href = url; pb.target = '_blank'; pb.rel = 'noopener'; }
-    else { e.preventDefault(); pb.textContent = 'WhatsApp number coming soon'; }
+  // Cold-store owner form
+  var pf = $('#partnerForm'), pmsg = $('#partnerMsg');
+  pf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = pf.elements;
+    if (f.website && f.website.value) { pmsg.className = 'msg ok full'; pmsg.textContent = 'Thank you.'; pf.reset(); return; }
+    var missing = [];
+    if (!f.store.value.trim()) missing.push('cold store name');
+    if (!f.owner.value.trim()) missing.push('your name');
+    if (f.phone.value.replace(/\D/g, '').length < 10) missing.push('phone number');
+    if (!f.location.value.trim()) missing.push('location');
+    if (missing.length) { pmsg.className = 'msg err full'; pmsg.textContent = 'Please add the ' + missing.join(', ') + '.'; return; }
+    var text = 'Assalam o Alaikum. I own a cold store and have spare space to list with TazaFasal.\nCold store: ' + f.store.value.trim() +
+      '\nName: ' + f.owner.value.trim() + '\nPhone: ' + f.phone.value.trim() + '\nLocation: ' + f.location.value.trim() +
+      '\nFree space (crates): ' + (f.free.value || '-') + '\nRate per crate per day: ' + (f.rate.value || '-');
+    var api = window.TazaApi;
+    function viaWhatsApp(reason) {
+      var url = waUrl(text);
+      pmsg.className = 'msg ' + (reason ? 'err' : 'ok') + ' full';
+      pmsg.textContent = (reason ? reason + ' ' : '') + (url ? 'Opening WhatsApp so you can send your details.' : 'Our contact number is coming soon. Please try again later.');
+      if (url) window.open(url, '_blank', 'noopener');
+    }
+    if (!api || !api.configured()) { viaWhatsApp(''); return; }
+    var btn = pf.querySelector('button[type="submit"]'); btn.disabled = true;
+    api.rpc('create_partner_lead', {
+      p_store_name: f.store.value.trim(), p_owner_name: f.owner.value.trim(), p_phone: f.phone.value.trim(),
+      p_location: f.location.value.trim(),
+      p_free_crates: num(f.free.value) > 0 ? Math.round(num(f.free.value)) : null,
+      p_rate: num(f.rate.value) >= 0 ? num(f.rate.value) : null
+    }).then(function () {
+      pmsg.className = 'msg ok full'; pmsg.textContent = 'Thank you! We have your details and will call you within 2 days.'; pf.reset();
+    }).catch(function (err) { viaWhatsApp(err.message); })
+      .then(function () { btn.disabled = false; });
   });
 
   // Voice input (Chrome and Edge)

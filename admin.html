@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TazaFasal · Team dashboard</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+
+<header class="abar">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="28" height="28"><span>TazaFasal</span></a>
+  <span class="abar-title">Team dashboard</span>
+  <div class="abar-right" id="who" hidden><span id="whoEmail"></span><button class="btn ghost-dark sm" id="logout" type="button">Sign out</button></div>
+</header>
+
+<main class="amain">
+  <section id="setup" class="acard narrow" hidden>
+    <h1>Connect the database</h1>
+    <p class="muted">This site isn't connected to Supabase yet. Add your project URL and anon key to <code>js/config.js</code>, then reload. The steps are in <code>README.md</code>.</p>
+  </section>
+
+  <section id="login" class="acard narrow" hidden>
+    <h1>Team sign in</h1>
+    <p class="muted">Only TazaFasal team members can see bookings and farmers' phone numbers.</p>
+    <form id="loginForm" class="stackf" novalidate>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn lime full" type="submit">Sign in</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="denied" class="acard narrow" hidden>
+    <h1>Not on the team yet</h1>
+    <p class="muted">You're signed in, but this account isn't a team member. Ask the project owner to add you (see "Add a team member" in <code>README.md</code>).</p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="kpis" id="kpis"></div>
+
+    <nav class="atabs" role="tablist">
+      <button role="tab" class="on" data-tab="bookings">Bookings</button>
+      <button role="tab" data-tab="rooms">Cold rooms</button>
+      <button role="tab" data-tab="prices">Mandi prices</button>
+      <button role="tab" data-tab="leads">Cold-store leads</button>
+    </nav>
+
+    <section class="apanel" data-panel="bookings">
+      <div class="atools">
+        <input id="q" type="search" placeholder="Search name, phone, booking number, crop…" aria-label="Search bookings">
+        <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option>booked</option><option>waiting</option><option>stored</option><option>collected</option><option>cancelled</option></select>
+        <button class="btn ghost-dark sm" id="csv" type="button">Download CSV</button>
+      </div>
+      <div class="tablewrap"><table class="atable">
+        <thead><tr><th>Booking</th><th>Farmer</th><th>Crop</th><th>Crates × days</th><th>Room</th><th>Status</th><th>Sell or wait?</th></tr></thead>
+        <tbody id="bookings"></tbody>
+      </table></div>
+      <p class="note">"Sell now" when today's price is at least 10% above the drop-off price after rent so far, or when the booked days are over. Always check before you send advice.</p>
+    </section>
+
+    <section class="apanel" data-panel="rooms" hidden>
+      <div class="two-col">
+        <div class="acard"><h2 class="h">Cold rooms</h2><div id="rooms"></div></div>
+        <form class="acard stackf" id="roomForm" novalidate>
+          <h2 class="h">Add a cold room</h2>
+          <label>Name<input name="name" required placeholder="e.g. Al-Madina Cold Store, hall 2"></label>
+          <label>Type<select name="kind"><option value="partner">Rented space in a partner cold store</option><option value="solar">Our own solar room</option></select></label>
+          <label>Mandi or place<input name="mandi" required></label>
+          <label>District<input name="district" required></label>
+          <label>Capacity (crates)<input name="capacity" type="number" min="1" required></label>
+          <label>Rent (Rs per crate per day)<input name="rate" type="number" min="0" step="0.5" required></label>
+          <button class="btn lime full" type="submit">Add room</button>
+          <p class="msg" id="roomMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="apanel" data-panel="prices" hidden>
+      <div class="two-col">
+        <div class="acard"><h2 class="h">Latest prices</h2><div id="prices"></div></div>
+        <form class="acard stackf" id="priceForm" novalidate>
+          <h2 class="h">Add today's price</h2>
+          <p class="muted">From the mandi board or the AMIS Punjab price site. The website and the sell-or-wait advice use the latest price for each crop.</p>
+          <label>Crop<input name="crop" required list="crops"></label>
+          <datalist id="crops"><option>Potato</option><option>Tomato</option><option>Onion</option><option>Mango</option><option>Citrus (kinnow)</option><option>Mixed vegetables</option></datalist>
+          <label>Price (Rs per crate)<input name="price" type="number" min="1" required></label>
+          <label>Mandi<input name="mandi"></label>
+          <label>Date<input name="date" type="date" required></label>
+          <button class="btn lime full" type="submit">Save price</button>
+          <p class="msg" id="priceMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="apanel" data-panel="leads" hidden>
+      <div class="acard"><h2 class="h">Cold-store owners who want to list space</h2>
+        <div class="tablewrap"><table class="atable">
+          <thead><tr><th>Cold store</th><th>Owner</th><th>Location</th><th>Free crates</th><th>Rate</th><th>Received</th></tr></thead>
+          <tbody id="leads"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
