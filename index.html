@@ -3,170 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TazaFasal · Cold storage by the crate</title>
-<meta name="description" content="TazaFasal: cold storage by the crate near your mandi. Book by voice in Punjabi or Urdu and get daily sell-or-wait advice.">
+<title>TazaFasal · Smart cold storage for every harvest</title>
+<meta name="description" content="TazaFasal: cold storage by the crate near your mandi. Book by voice in Punjabi or Urdu and sell when the price is right.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
 
-<header class="hero" id="home">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="34" height="34"><span>TazaFasal</span></a>
-    <div class="pills">
-      <a href="#home" class="on">Home</a>
-      <a href="#how">How it works</a>
-      <a href="#calc">Storage cost</a>
-      <a href="#partners">Cold stores</a>
-      <a href="#pilot">Our pilot</a>
+<div class="frame">
+  <header class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-blur" aria-hidden="true"></div>
+
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="30" height="30"><span>TazaFasal</span></a>
+      <div class="pills">
+        <a href="#home" class="on">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#how">Solutions</a>
+        <a href="#calc">Pricing</a>
+        <a href="#partners">Cold Stores</a>
+      </div>
+      <a class="pill-btn" href="#book">Contact Us</a>
+      <button class="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </nav>
+
+    <div class="hero-copy">
+      <h1>Smart Storage for<br>Every <em>Harvest</em></h1>
+      <p class="lead">Book cold storage by the crate near your mandi, by voice in Punjabi or Urdu, and sell when the price is right.</p>
+      <div class="cta">
+        <a class="btn lime" href="#book">Book Storage <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
+        <a class="btn ghost" href="#how">See How It Works</a>
+      </div>
     </div>
-    <a class="btn white sm" href="#book">Book storage</a>
-    <button class="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-  </nav>
 
-  <div class="hero-copy">
-    <p class="ur" lang="ur" dir="rtl">تازہ فصل · صحیح قیمت</p>
-    <h1>Smart Storage for Every <em>Harvest</em></h1>
-    <p class="lead">Cold storage by the crate, right near your mandi. Book by voice in Punjabi or Urdu, keep your crop fresh, and get a daily message telling you whether to sell now or wait.</p>
-    <div class="cta">
-      <a class="btn lime" href="#book">Book cold storage <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
-      <a class="btn ghost" href="#how">See how it works</a>
+    <div class="hero-foot">
+      <a href="#about" class="scroll">SCROLL <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5l4-4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></a>
+      <div class="social">
+        <span class="rate"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="#F7A531"/></svg>Pilot 2026</span>
+        <span class="stack">
+          <span class="faces">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=120&h=120&fit=crop&q=70" alt="">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=120&h=120&fit=crop&q=70" alt="">
+            <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=120&h=120&fit=crop&q=70" alt="">
+          </span>
+          Built for Farmers
+        </span>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div class="hero-foot">
-    <a href="#strip" class="scroll">SCROLL <span aria-hidden="true">↓</span></a>
-    <div class="chips">
-      <span class="chip"><span class="dot"></span>Pilot starting near Mandi Bahauddin</span>
-      <span class="chip">Pay per crate, per day</span>
+  <section class="logos" id="strip" aria-label="Where we are starting">
+    <p class="logos-lead">Starting with <b>farmers</b><br>across central Punjab</p>
+    <div class="logo-row">
+      <span class="lg l1"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg>MANDI B.DIN</span>
+      <span class="lg l2">Daska</span>
+      <span class="lg l3"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15 10 4l7 11z" fill="currentColor"/></svg>JHELUM</span>
+      <span class="lg l4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 8 8h-8z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Sialkot</span>
+      <span class="lg l5"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="6" height="10" fill="currentColor"/><rect x="11" y="3" width="6" height="14" fill="currentColor"/></svg>GUJRAT</span>
+      <span class="lg l6">Gujranwala</span>
     </div>
-  </div>
-</header>
-
-<section class="strip" id="strip" aria-label="Where we are starting">
-  <p class="strip-lead">Talking to farmers in</p>
-  <div class="marquee"><div class="track">
-    <span>Mandi Bahauddin</span><span>Daska</span><span>Jhelum</span><span>Sialkot</span><span>Gujranwala</span><span>Gujrat</span>
-    <span aria-hidden="true">Mandi Bahauddin</span><span aria-hidden="true">Daska</span><span aria-hidden="true">Jhelum</span><span aria-hidden="true">Sialkot</span><span aria-hidden="true">Gujranwala</span><span aria-hidden="true">Gujrat</span>
-  </div></div>
-</section>
+  </section>
+</div>
 
 <main>
-<section class="sec problem">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">The problem</p>
-      <h2>Farmers sell on harvest day, <em>when prices are lowest</em></h2>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>No cold store nearby</b><p>Fruit and vegetables start to rot within days, so there is no choice but to sell at once.</p></div>
-      <div class="fact"><b>Everyone sells together</b><p>When the whole area harvests on the same day, the mandi floods and the price crashes.</p></div>
-      <div class="fact"><b>Cash is needed now</b><p>Loans from the arhti have to be paid back, so farmers can't wait for a better price.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="how">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>Four steps from field to <em>fair price</em></h2>
-    <ol class="steps">
-      <li><span class="n">01</span><h3>Book by voice</h3><p>Speak in Punjabi or Urdu: your name, crop, how many crates and how many days. We fill in the form and find space near you.</p></li>
-      <li><span class="n">02</span><h3>Drop off your crates</h3><p>Crates are counted, checked and tagged with your name at a partner cold store near the mandi.</p></li>
-      <li><span class="n">03</span><h3>Kept cold and fresh</h3><p>Your crop stays cool for as many days as you booked. You pay only for the crates and days you use.</p></li>
-      <li><span class="n">04</span><h3>Sell or wait?</h3><p>Every morning we send today's mandi price on WhatsApp with simple advice: sell now, or wait a little longer.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec dark" id="calc">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Storage cost</p>
-      <h2>Is it worth <em>waiting?</em></h2>
-      <p class="muted">Enter your own numbers. The calculator shows what storage costs and how much more you keep if the price goes up while you wait.</p>
-    </div>
-    <form class="calc" id="calcForm" novalidate>
-      <label>Crates<input name="crates" type="number" min="1" inputmode="numeric" placeholder="e.g. 20"></label>
-      <label>Days<input name="days" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></label>
-      <label>Storage rent (Rs per crate per day)<input name="rate" type="number" min="0" inputmode="numeric" placeholder="Ask us for today's rate"></label>
-      <label>Price today (Rs per crate)<input name="now" type="number" min="0" inputmode="numeric"></label>
-      <label class="full">Price you expect after waiting (Rs per crate)<input name="later" type="number" min="0" inputmode="numeric"></label>
-      <div class="out full" id="calcOut" aria-live="polite">Fill in the numbers to see the result.</div>
-    </form>
-  </div>
-</section>
-
-<section class="sec" id="book">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">Book storage</p>
-      <h2>Reserve space in <em>one minute</em></h2>
-      <p class="muted">Fill this in, or tap the microphone and say it. Your booking is sent to our team on WhatsApp, and we call you back to confirm the cold store and drop-off time.</p>
-      <p class="ur small" lang="ur" dir="rtl">مائیک دبائیں اور بولیں: نام، گاؤں، فصل، کتنے کریٹ، کتنے دن</p>
-    </div>
-    <form class="card form" id="bookForm" novalidate>
-      <div class="voice">
-        <button type="button" class="mic" id="mic" aria-label="Speak your booking"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
-        <div><b id="micLabel">Speak your booking</b><p class="hint" id="micHint">Works in Chrome. Say it in Urdu; we put what you said in the notes.</p></div>
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="head-row">
+        <p class="tag">About Us</p>
+        <h2>Farmers lose up to a third of their crop because they <em>can't store it.</em> We fix that, one crate at a time.</h2>
       </div>
-      <div class="grid">
-        <label>Your name *<input name="name" required autocomplete="name" dir="auto"></label>
-        <label>Phone (WhatsApp) *<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></label>
-        <label>Village<input name="village" dir="auto"></label>
-        <label>District<input name="district" dir="auto"></label>
-        <label>Crop *<select name="crop" required><option value="">Choose</option><option>Potato</option><option>Tomato</option><option>Onion</option><option>Mango</option><option>Citrus (kinnow)</option><option>Mixed vegetables</option><option>Other</option></select></label>
-        <label>Crates *<input name="crates" required type="number" min="1" inputmode="numeric"></label>
-        <label>Days *<select name="days" required><option value="">Choose</option><option>1–3 days</option><option>4–7 days</option><option>8–14 days</option><option>15+ days</option></select></label>
-        <label>Nearest mandi<input name="mandi" dir="auto" placeholder="e.g. Mandi Bahauddin"></label>
-        <label class="full">Notes<textarea name="notes" rows="3" dir="auto" placeholder="Anything else we should know"></textarea></label>
+      <div class="about-grid">
+        <figure class="photo tall"><img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=900&q=75" alt="A farmer working a field with a tractor and oxen" loading="lazy"></figure>
+        <div class="fact"><span class="big">Harvest day</span><p>is when most farmers sell, because they have no cold storage nearby and need cash fast.</p></div>
+        <div class="fact lime-card"><span class="big">Same day</span><p>everyone sells, the mandi floods and prices crash. TazaFasal lets farmers wait for a fair price.</p></div>
+        <figure class="photo"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=75" alt="Fresh vegetables in crates" loading="lazy"></figure>
       </div>
-      <label class="check"><input type="checkbox" name="consent" required> I agree that TazaFasal may contact me about this booking.</label>
-      <button class="btn lime full" type="submit">Send booking on WhatsApp</button>
-      <p class="msg" id="bookMsg" role="status"></p>
-    </form>
-  </div>
-</section>
+    </div>
+  </section>
 
-<section class="sec soft" id="partners">
-  <div class="wrap two">
-    <div>
-      <p class="eyebrow">For cold-store owners</p>
-      <h2>Empty space earns <em>nothing</em></h2>
-      <p class="muted">We fill your unused space with farmers' crates, a few at a time, and pay you for every crate stored. No marketing, no booking work for you.</p>
+  <section class="sec soft" id="how">
+    <div class="wrap">
+      <div class="head-row">
+        <p class="tag">Solutions</p>
+        <h2>From field to fair price in <em>four simple steps</em></h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Book by voice</h3><p>Speak in Punjabi or Urdu: name, crop, crates and days. We find space near your mandi.</p></li>
+        <li><span class="n">02</span><h3>Drop off crates</h3><p>Crates are counted, checked and tagged with your name at a partner cold store.</p></li>
+        <li><span class="n">03</span><h3>Stay fresh</h3><p>Your crop stays cool for the days you booked. Pay only for crates and days used.</p></li>
+        <li><span class="n">04</span><h3>Sell or wait</h3><p>Every morning: today's mandi price on WhatsApp and simple advice to sell now or wait.</p></li>
+      </ol>
     </div>
-    <div class="partner-cards">
-      <div class="pc"><b>1</b><p>Tell us how much space you have free and your rate.</p></div>
-      <div class="pc"><b>2</b><p>We bring farmers, count and tag the crates.</p></div>
-      <div class="pc"><b>3</b><p>You get paid for every crate, every day.</p></div>
-      <a class="btn dark full" id="partnerBtn" href="#">List my spare space on WhatsApp</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" id="pilot">
-  <div class="wrap">
-    <p class="eyebrow">Our pilot</p>
-    <h2>Starting small, <em>proving it works</em></h2>
-    <div class="road">
-      <div class="r now"><span>Now</span><h3>Pilot</h3><p>Rented space in a cold store near Mandi Bahauddin, first farmers, real prices.</p></div>
-      <div class="r"><span>Year 1</span><h3>5 cold stores</h3><p>Partner cold stores across nearby districts, with cash advances through a microfinance partner.</p></div>
-      <div class="r"><span>Year 2</span><h3>Solar rooms</h3><p>Our own solar cold rooms where no cold store exists.</p></div>
-      <div class="r"><span>Year 3</span><h3>Export supply</h3><p>Graded, cooled produce for exporters and big buyers.</p></div>
+  <section class="sec" id="calc">
+    <div class="wrap split">
+      <div>
+        <p class="tag">Pricing</p>
+        <h2>Pay per crate, per day. <em>See if waiting pays.</em></h2>
+        <p class="muted">Enter your own numbers. We show the storage cost and how much more you keep if the price rises while you wait.</p>
+      </div>
+      <form class="calc card" id="calcForm" novalidate>
+        <label>Crates<input name="crates" type="number" min="1" inputmode="numeric" placeholder="e.g. 20"></label>
+        <label>Days<input name="days" type="number" min="1" inputmode="numeric" placeholder="e.g. 7"></label>
+        <label>Rent (Rs per crate per day)<input name="rate" type="number" min="0" inputmode="numeric" placeholder="Ask us"></label>
+        <label>Price today (Rs per crate)<input name="now" type="number" min="0" inputmode="numeric"></label>
+        <label class="full">Price you expect later (Rs per crate)<input name="later" type="number" min="0" inputmode="numeric"></label>
+        <div class="out full" id="calcOut" aria-live="polite">Fill in the numbers to see the result.</div>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="sec dark" id="book">
+    <div class="wrap split">
+      <div>
+        <p class="tag light">Contact Us</p>
+        <h2>Reserve your space in <em>one minute</em></h2>
+        <p class="muted">Fill this in, or tap the microphone and say it in Urdu. Your booking goes to our team on WhatsApp and we call you back to confirm.</p>
+      </div>
+      <form class="card form" id="bookForm" novalidate>
+        <div class="voice">
+          <button type="button" class="mic" id="mic" aria-label="Speak your booking"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+          <div><b id="micLabel">Speak your booking</b><p class="hint" id="micHint">Works in Chrome or Edge. What you say goes into the notes.</p></div>
+        </div>
+        <div class="grid">
+          <label>Your name *<input name="name" required autocomplete="name" dir="auto"></label>
+          <label>Phone (WhatsApp) *<input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></label>
+          <label>Village<input name="village" dir="auto"></label>
+          <label>District<input name="district" dir="auto"></label>
+          <label>Crop *<select name="crop" required><option value="">Choose</option><option>Potato</option><option>Tomato</option><option>Onion</option><option>Mango</option><option>Citrus (kinnow)</option><option>Mixed vegetables</option><option>Other</option></select></label>
+          <label>Crates *<input name="crates" required type="number" min="1" inputmode="numeric"></label>
+          <label>Days *<select name="days" required><option value="">Choose</option><option>1–3 days</option><option>4–7 days</option><option>8–14 days</option><option>15+ days</option></select></label>
+          <label>Nearest mandi<input name="mandi" dir="auto"></label>
+          <label class="full">Notes<textarea name="notes" rows="3" dir="auto"></textarea></label>
+        </div>
+        <label class="check"><input type="checkbox" name="consent" required> I agree that TazaFasal may contact me about this booking.</label>
+        <button class="btn lime full" type="submit">Send Booking on WhatsApp</button>
+        <p class="msg" id="bookMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="partners">
+    <div class="wrap">
+      <div class="partner">
+        <div class="partner-copy">
+          <p class="tag">Cold Stores</p>
+          <h2>Own a cold store? <em>Fill your empty space.</em></h2>
+          <p class="muted">We bring farmers' crates to your unused space and pay you for every crate, every day. No marketing or booking work for you.</p>
+          <a class="btn dark" id="partnerBtn" href="#">List My Spare Space <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></a>
+        </div>
+        <figure class="photo"><img src="https://images.unsplash.com/photo-1620200423727-8127f75d7f53?w=1000&q=75" alt="Green crop field at sunset" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="30" height="30"><span>TazaFasal</span></a>
-    <p>Cold storage by the crate · <span lang="ur" class="ur-inline">تازہ فصل</span></p>
-    <p class="small">A student project for Aspire Pakistan National Idea Bank 2026. Hero photo: Unsplash.</p>
+    <a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="28" height="28"><span>TazaFasal</span></a>
+    <p>Smart cold storage for every harvest.</p>
+    <p class="small">A student project for Aspire Pakistan National Idea Bank 2026. Photos: Unsplash.</p>
   </div>
 </footer>
 

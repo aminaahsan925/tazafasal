@@ -29,7 +29,7 @@
         links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'how', 'calc', 'partners', 'pilot'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['home', 'about', 'how', 'calc', 'partners'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   // Storage cost calculator
