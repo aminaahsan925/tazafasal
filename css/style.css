@@ -1,7 +1,8 @@
 :root{
   --ink:#0F1A12; --ink2:#55615A; --line:#E7EBE6; --soft:#F4F6F2;
   --lime:#D3F24A; --lime-d:#C3E536; --forest:#13261A;
-  --hero-img:url("https://images.unsplash.com/photo-1437252611977-07f74518abd7?w=2200&q=80");
+  --hero-img:url("https://images.pexels.com/photos/4682720/pexels-photo-4682720.jpeg?auto=compress&cs=tinysrgb&w=2200");
+  --hero-pos:center 30%;
   --sans:'Inter Tight',Inter,system-ui,'Segoe UI',sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
 }
@@ -187,3 +188,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#86A93A;box-sh
 /* soft depth-of-field on the text side, so the headline reads cleanly */
 .hero-blur{position:absolute;inset:0;z-index:1;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
   -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 58%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 58%)}
+
+/* blue sky tint at the top, like the reference */
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:0;mix-blend-mode:multiply;
+  background:linear-gradient(180deg,rgba(78,140,214,.85) 0%,rgba(110,165,225,.55) 32%,rgba(255,255,255,0) 62%)}
+.hero-bg::after{z-index:0}

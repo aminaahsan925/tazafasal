@@ -33,4 +33,4 @@ python -m http.server 8000
 
 Hosted on GitHub Pages from the `main` branch root.
 
-Hero photo from Unsplash (free to use under the Unsplash License).
+Photos from Pexels and Unsplash (free to use under their licenses).
