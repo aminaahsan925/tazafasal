@@ -3,8 +3,8 @@
 window.TAZAFASAL = {
   // Supabase → Project Settings → API → Project URL, e.g. "https://abcdefgh.supabase.co"
   supabaseUrl: "",
-  // Supabase → Project Settings → API → anon public key
-  supabaseAnonKey: "",
+  // Supabase → Project Settings → API Keys → publishable key (sb_publishable_…) or legacy anon key
+  supabaseAnonKey: "sb_publishable_Ay664lmmh4WD1MyA1LBJaQ_hUznnF-q",
   // Team WhatsApp number in international format without "+" or spaces, e.g. "923001234567"
   whatsappNumber: ""
 };

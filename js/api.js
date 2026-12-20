@@ -7,6 +7,14 @@
 
   function configured() { return !!(base && key); }
 
+  // New Supabase keys (sb_publishable_…) are not JWTs: send them only as "apikey".
+  // Legacy anon keys (JWTs) are also sent as the Bearer token.
+  function headers() {
+    var h = { 'Content-Type': 'application/json', apikey: key };
+    if (key.indexOf('sb_') !== 0) h.Authorization = 'Bearer ' + key;
+    return h;
+  }
+
   function friendly(body, status) {
     var m = body && (body.message || body.msg || body.error_description || body.error);
     // Our database functions raise plain-language messages with code P0001.
@@ -22,7 +30,7 @@
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs || 15000);
     return fetch(base + '/rest/v1/rpc/' + fn, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key },
+      headers: headers(),
       body: JSON.stringify(args),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
