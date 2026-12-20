@@ -480,3 +480,6 @@ html.rtl .fb-card :is(blockquote,small){font-family:'Noto Nastaliq Urdu',serif}
   .bm-table table{font-size:14px}
   .bm-table td,.bm-table th{padding-left:8px;padding-right:8px}
 }
+.pill-btn,.pills a,.lang button{white-space:nowrap}
+@media (max-width:1240px) and (min-width:821px){.pills a{padding-left:10px;padding-right:10px}.nav{padding-left:24px;padding-right:24px}.nav-right{gap:6px}.pill-btn{padding:10px 14px}}
+@media (max-width:1240px) and (min-width:821px){.pills a[href="#home"]{display:none}}
